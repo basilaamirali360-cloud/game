@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-align: center;
+        background-color: black;
+        transition: background 1s, transform 1s;
+
+    }
+    .game-container{
+        border-radius: 30px;
+        padding: 70px;
+        box-shadow: 10px 10px white;
+        filter: drop-shadow(0 0 10px white);
+        transition: background 1s, transform 1s;
+
+        border: 3px solid white;
+        
+        
+    }
+    .game-container:hover{
+        transform: scale(1.3);
+
+    }
+    h1{
+        color: white;
+    }
+    p{
+        color: white;
+    }
+    .guess{
+        margin: 10px;
+        border: none;
+        padding: 20px;
+        font-weight: 700;
+        border-radius: 30px;
+        width: 130px;
+        background-color: transparent;
+        color: white;
+        border: 3px solid white;
+        cursor: pointer;
+
+    }
+
+    button{
+        margin: 10px;
+        border: none;
+        padding: 20px;
+        font-weight: 700;
+        border-radius: 30px;
+        background-color: transparent;
+        color: white;
+        border: 3px solid white;
+        width: 130px;
+        transition: background 1s, transform 1s;
+        cursor: pointer;
+
+
+    }
+
+    input{
+        border: none;
+        padding: 20px;
+        border-radius: 30px;
+        width: 240px;
+        background-color: transparent;
+        color: white;
+        border: 3px solid white;
+        cursor: pointer;
+        transition: background 1s, transform 1s;
+    }
+    input:hover{
+        transform: scale(1.3);
+    }
+    button:hover{
+        transform: scale(1.3);
+
+    }
+
+    /* Prevent border from touching phone edges */
+@media (max-width: 500px){
+    body{
+        padding: 20px;   /* Adds space around the game */
+    }
+    .game-container{
+        padding: 40px;   /* Slightly smaller so it fits well */
+        transform: scale(1); /* Prevent overflow on hover */
+    }
+    input, button, .guess{
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 360px){
+    body{
+        padding: 15px;
+    }
+    .game-container{
+        padding: 25px;
+        box-shadow: 5px 5px white;
+    }
+    input, button, .guess{
+        max-width: 180px;
+        padding: 10px;
+    }
+}
+    
+</style>
+<body>
+    <div class="game-container">
+        
+        <h1>Random Number Guess Game</h1>
+        <p>Select number between 1 Till 10</p>
+
+        <input type="number" id="guessInput" placeholder="Enter Your Guess"><br>
+
+        <p class="result" id="result"></p>
+        <button class="reset-btn" onclick="resetgame()">Reset</button><button onclick="checkGuess()" class="guess">Guess</button>
+
+    
+    </div>
+
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        function checkGuess(){
+            const userGuess = Number(document.getElementById("guessInput").value);
+            const result = document.getElementById("result");
+            if(!userGuess){
+                result.textContent = "Please enter a number!"
+                result.style.color = "yellow";
+                return;
+            }
+
+            if(userGuess === randomNumber){
+                result.textContent = "Well done your Guess was perfect";
+                result.style.color = "blue";
+            }
+            else if(userGuess < randomNumber){
+                result.textContent = "Too Low Try Again";
+                result.style.color = "green";
+            }
+            else{
+                result.textContent = "Too high try again";
+                result.style.color = "brown";
+            }
+        }
+        function resetgame(){
+         randomNumber = Math.floor(Math.random() * 10) + 1;
+         document.getElementById("result").textContent = "";
+         document.getElementById("guessInput").value = "";
+
+
+
+        }
+        
+    </script>
+</body>
+</html>
